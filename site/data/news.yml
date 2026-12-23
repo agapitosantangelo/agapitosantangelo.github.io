@@ -14,6 +14,30 @@
     it: 'Nuovo nel Portfolio: l''Italia a strati, il Paese disegnato come 303 mila colonne, una per km² della griglia del censimento 2021, in sette strati, dal terreno e i residenti alla luce notturna, l''aria e la terra dove non vive nessuno. Esplorala →'
     es: 'Nuevo en el Portafolio: Italia por capas, el país dibujado como 303.000 columnas, una por km² de la cuadrícula del censo de 2021, en siete capas, del terreno y los residentes a la luz nocturna, el aire y la tierra donde no vive nadie. Explórala →'
   link: https://agapitosantangelo.github.io/layers/
+  cta:
+    it: 'Apri l''Italia a strati'
+    en: 'Open Italy in Layers'
+    es: 'Abrir Italia por capas'
+  kind: portfolio
+- id: place-based-policy-from-space-preprint
+  date: 2026-11
+  date_label:
+    en: Nov 2026
+    it: Nov 2026
+    es: Nov 2026
+  short:
+    en: 'New preprint on arXiv: night-time lights show that Italy''s Strategy for Inner Areas extended the lit area of 941 municipalities. Read it →'
+    it: 'Nuovo preprint su arXiv: le luci notturne mostrano che la Strategia per le aree interne ha esteso l''area illuminata di 941 comuni. Leggilo →'
+    es: 'Nuevo preprint en arXiv: las luces nocturnas muestran que la Estrategia para las áreas internas amplió el área iluminada de 941 municipios. Léelo →'
+  body:
+    en: 'New preprint on arXiv, Place-based policy from space: evidence from Italy''s inner areas (with Caravaggio, Di Renzo, Resce and Sonzogno). Night-time lights show that the National Strategy for Inner Areas extended the lit area of 941 municipalities without intensifying existing centres. Read it →'
+    it: 'Nuovo preprint su arXiv, Place-based policy from space: evidence from Italy''s inner areas (con Caravaggio, Di Renzo, Resce e Sonzogno). Le luci notturne mostrano che la Strategia nazionale per le aree interne ha esteso l''area illuminata di 941 comuni, senza intensificare i centri esistenti. Leggilo →'
+    es: 'Nuevo preprint en arXiv, Place-based policy from space: evidence from Italy''s inner areas (con Caravaggio, Di Renzo, Resce y Sonzogno). Las luces nocturnas muestran que la Estrategia nacional para las áreas internas amplió el área iluminada de 941 municipios sin intensificar los centros existentes. Léelo →'
+  link: research.html#pub-place-based-policy-from-space-inner-areas
+  cta:
+    it: 'Leggi il paper sulle aree interne'
+    en: 'Read the inner areas paper'
+    es: 'Lee el artículo sobre las áreas internas'
 - id: reach-observatory
   date: 2026-11
   date_label:
@@ -29,6 +53,11 @@
     it: 'Nuovo nel Portfolio: l''Osservatorio raggiungibilità, una mappa in stile chronotrains dell''accesso in auto a ospedali, scuole superiori e stazioni per tutti i 7.896 comuni italiani: scegli un comune, muovi la soglia e guarda cosa raggiunge, tratta per tratta. Esploralo →'
     es: 'Nuevo en el Portafolio: el Observatorio de accesibilidad, un mapa al estilo chronotrains del acceso en coche a hospitales, institutos y estaciones de tren para los 7.896 municipios italianos: elige un municipio, mueve el umbral y mira qué alcanza, ruta por ruta. Explóralo →'
   link: https://agapitosantangelo.github.io/reach/
+  cta:
+    it: 'Apri l''Osservatorio raggiungibilità'
+    en: 'Open the Reach Observatory'
+    es: 'Abrir el Observatorio de accesibilidad'
+  kind: portfolio
 - id: climate-observatory
   date: 2026-11
   date_label:
@@ -44,6 +73,11 @@
     it: 'Nuovo nel Portfolio: l''Osservatorio clima, settantacinque anni di temperatura, precipitazione e neve per tutti i 7.903 comuni italiani da ERA5-Land, come anomalie rispetto al 1961–1990, con il riscaldamento per fascia altimetrica e regione. Esploralo →'
     es: 'Nuevo en el Portafolio: el Observatorio del clima, setenta y cinco años de temperatura, precipitación y nieve para los 7.903 municipios italianos a partir de ERA5-Land, como anomalías respecto a 1961–1990, con el calentamiento por franja altitudinal y región. Explóralo →'
   link: https://agapitosantangelo.github.io/climate/
+  cta:
+    it: 'Apri l''Osservatorio clima'
+    en: 'Open the Climate Observatory'
+    es: 'Abrir el Observatorio del clima'
+  kind: portfolio
 - id: flood-story-map
   date: 2026-11
   date_label:
@@ -59,6 +93,11 @@
     it: 'Nuovo nel Portfolio: Leggere un''alluvione dallo spazio, mappa narrativa sull''alluvione dell''Emilia-Romagna del maggio 2023, dalle immagini Maxar prima/dopo e dalla maschera del sedimento validata su Copernicus EMS fino all''esposizione degli edifici e agli effetti sui prezzi delle case per zona OMI. Esplorala →'
     es: 'Nuevo en el Portafolio: Leer una inundación desde el espacio, mapa narrativo sobre la inundación de Emilia-Romaña de mayo de 2023, de las imágenes Maxar antes/después y la máscara de sedimentos validada con Copernicus EMS a la exposición de edificios y los efectos en los precios de la vivienda por zona OMI. Explóralo →'
   link: https://agapitosantangelo.github.io/flood/
+  cta:
+    it: 'Apri la mappa dell''alluvione'
+    en: 'Open the flood story map'
+    es: 'Abrir el mapa de la inundación'
+  kind: portfolio
 - id: nightlights-observatory
   date: 2026-11
   date_label:
@@ -70,6 +109,11 @@
     it: 'Nuovo nel Portfolio: l''Osservatorio luci notturne, mappa interattiva della luce notturna di tutti i 7.903 comuni italiani, 2012–2024, dai dati NASA Black Marble, con crescita e declino per classe di area interna. Esplorala →'
     es: 'Nuevo en el Portafolio: el Observatorio de luces nocturnas, mapa interactivo de la luz nocturna de los 7.903 municipios italianos, 2012–2024, a partir de NASA Black Marble, con crecimiento y declive por clase de área interna. Explóralo →'
   link: https://agapitosantangelo.github.io/nightlights/
+  cta:
+    it: 'Apri l''Osservatorio luci notturne'
+    en: 'Open the Night Lights Observatory'
+    es: 'Abrir el Observatorio de luces nocturnas'
+  kind: portfolio
 - id: meswi-working-paper
   date: 2026-10
   date_label:
@@ -84,6 +128,10 @@
     es: 'Nuevo working paper: el MESWI, índice de bienestar equitativo y sostenible para todos los municipios italianos: 49 indicadores en 12 dominios, a partir de fuentes estadísticas y administrativas, para los 7.896
       municipios. Léelo →'
   link: https://arxiv.org/abs/2608.26426
+  cta:
+    it: 'Leggi il paper sul MESWI'
+    en: 'Read the MESWI paper'
+    es: 'Lee el artículo sobre el MESWI'
 - id: sage-rise-project-manager
   date: 2026-09
   date_label:
@@ -99,6 +147,10 @@
     it: 'Inizio come project manager del WP5 di SAGE-Rise all''Università del Molise: una dashboard territoriale sull''accesso ai servizi essenziali nelle comunità che invecchiano, con i partner di Napoli, Bari, Cagliari e Beta 80.'
     es: 'Inicio como project manager del WP5 de SAGE-Rise en la Universidad de Molise: un panel territorial sobre el acceso a los servicios esenciales en comunidades que envejecen, con los socios de Nápoles, Bari, Cagliari y Beta 80.'
   link: projects.html#proj-sage-rise
+  cta:
+    it: 'Il progetto SAGE-Rise'
+    en: 'The SAGE-Rise project'
+    es: 'El proyecto SAGE-Rise'
 - id: carburanti-dashboard
   date: 2026-09
   date_label:
@@ -111,6 +163,10 @@
     es: 'Nuevo panel sobre los precios de la gasolina, realizado con Instant Analytics: clasificación y mapa de las 110 provincias italianas, actualizado automáticamente cada mañana con datos del Ministerio.
       Explóralo →'
   link: https://agapitosantangelo.github.io/carburanti/
+  cta:
+    it: 'Apri la dashboard carburanti'
+    en: 'Open the fuel price dashboard'
+    es: 'Abrir el panel de carburantes'
 - id: worldcup-2026-dashboard
   date: 2026-06
   date_label:
@@ -124,6 +180,10 @@
       →'
     es: 'Arranca el Mundial 2026. Nuevo panel interactivo de predicciones creado con Instant Analytics: sorteo oficial, ranking FIFA y 10.000 simulaciones Monte Carlo, todo en el navegador. Explóralo →'
   link:
+  cta:
+    it: 'Apri la dashboard del Mondiale'
+    en: 'Open the World Cup dashboard'
+    es: 'Abrir el panel del Mundial'
     en: ../mondiale2026/en/
     it: ../mondiale2026/
     es: ../mondiale2026/en/

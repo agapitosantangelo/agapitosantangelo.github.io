@@ -20,9 +20,9 @@ areas:
   en: Satellite & geospatial data
   es: Datos satelitales & geoespaciales
 affiliazione:
-  it: PhD in Economia · Università del Molise
-  en: PhD in Economics · University of Molise
-  es: Doctor en Economía · Universidad de Molise
+  it: Economista applicato · Università del Molise
+  en: Applied economist · University of Molise
+  es: Economista aplicado · Universidad de Molise
 lead:
   it: 'Sono un economista applicato: valuto le politiche pubbliche con inferenza causale, dati digitali e satellitari, machine learning.'
   en: 'I am an applied economist: I evaluate public policies with causal inference, digital and satellite data, and machine learning.'
@@ -51,11 +51,7 @@ partners:
   it: 'Ho lavorato in progetti finanziati o svolti con il Ministero dell''Università e della Ricerca (PRIN 2022, SAGE-It), la Regione Lazio (Nucleo Conti Pubblici Territoriali) e l''International Center for Tropical Agriculture (CGIAR).'
   en: 'I have worked on projects funded by or carried out with the Italian Ministry of University and Research (PRIN 2022, SAGE-It), Regione Lazio (Territorial Public Accounts Unit) and the International Center for Tropical Agriculture (CGIAR).'
   es: 'He trabajado en proyectos financiados o realizados con el Ministerio italiano de Universidad e Investigación (PRIN 2022, SAGE-It), la Región del Lacio (Unidad de Cuentas Públicas Territoriales) y el International Center for Tropical Agriculture (CGIAR).'
-# Blocco "Current research" alla Sant'Anna
-current_title:
-  it: Ricerca in corso
-  en: Current research
-  es: Investigación en curso
+# Blocco "Su cosa lavoro ora" della home (gen_home_current)
 current:
   it: 'Sto costruendo un panel di tutti i circa 7.900 comuni italiani da venti famiglie di fonti satellitari e amministrative (luci notturne VIIRS, GHSL, ESA WorldCover, Hansen Global Forest Change,
     MODIS, Sentinel-5P, ERA5-Land) per valutare le politiche territoriali dove le statistiche ufficiali arrivano tardi o a una scala troppo grossa. Un primo lavoro usa le luci notturne per valutare la
@@ -66,14 +62,6 @@ current:
   es: 'Estoy construyendo un panel de los cerca de 7.900 municipios italianos a partir de veinte familias de fuentes satelitales y administrativas (luces nocturnas VIIRS, GHSL, ESA WorldCover, Hansen
     Global Forest Change, MODIS, Sentinel-5P, ERA5-Land) para evaluar políticas territoriales donde las estadísticas oficiales llegan tarde o a una escala demasiado gruesa. Un primer trabajo usa las luces
     nocturnas para evaluar la Estrategia nacional para las áreas internas; con Nicola Caravaggio y Giuliano Resce construí el MESWI, un índice de bienestar equitativo y sostenible para cada municipio.'
-current_link:
-  it: Tutte le pubblicazioni e i paper →
-  en: Explore research and papers →
-  es: Todas las publicaciones y los trabajos →
-recent_title:
-  it: Recenti
-  en: Recent
-  es: Recientes
 links:
 - icon: email
   label: Email

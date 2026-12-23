@@ -20,6 +20,23 @@ $es-pre:       #e87d72;   // salmone ggdid — grafica "pre"
 $es-pre-ink:   #a14b43;   // salmone scuro — testo AA in famiglia pre
 $es-ok:        #4f6841;   // verde — stati "in corso"
 $es-ok-line:   #6a8859;   // verde chiaro — bordi degli stati ok
+$es-warn:      #8a5a00;   // ambra — stato "in revisione" (5,7:1 sul fondo)
+$es-warn-bg:   rgba(#c98a00, 0.10);
+
+// Scala tipografica (base 18px, rapporto ~1,2)
+$fs-xs:   0.72rem;   // etichette maiuscole, badge
+$fs-sm:   0.88rem;   // metadati, sintesi
+$fs-base: 1rem;
+$fs-md:   1.15rem;   // titoli di scheda, frase di valore
+$fs-lg:   1.5rem;    // h2
+$fs-xl:   clamp(1.7rem, 3.6vw, 2.3rem);
+$fs-2xl:  clamp(2.2rem, 4.6vw, 3rem);
+// Spaziature
+$sp-1: 0.25rem; $sp-2: 0.5rem; $sp-3: 0.75rem; $sp-4: 1rem;
+$sp-5: 1.4rem;  $sp-6: 2rem;   $sp-7: 3rem;    $sp-8: 4rem;
+$ls-label: 0.08em;
+$bp-sm: 640px;
+$bp-md: 860px;
 
 // Mappatura sui token Bootstrap/Quarto
 $body-bg: $es-bg;
@@ -38,6 +55,29 @@ $headings-font-weight: 600;
 $navbar-bg: $es-bg;
 
 /*-- scss:rules --*/
+
+// Badge: una sola forma per stati e tipi. Il colore indica SOLO lo stato:
+// blu pubblicato · verde preprint/online/in corso · ambra in revisione · grigio il resto.
+@mixin badge {
+  font-family: $font-family-sans-serif;
+  font-size: $fs-xs;
+  letter-spacing: $ls-label;
+  text-transform: uppercase;
+  border: 1px solid $es-rule;
+  color: $es-ink-mute;
+  padding: 0.15rem 0.55rem;
+  em { font-style: italic; text-transform: none; letter-spacing: 0.02em; }
+  &.published, &.peer           { border-color: $es-accent;  color: $es-accent; background: rgba($es-accent, 0.05); }
+  &.ongoing, &.preprint, &.conf { border-color: $es-ok-line; color: $es-ok;     background: rgba($es-ok-line, 0.08); }
+  &.review                      { border-color: $es-warn;    color: $es-warn;   background: $es-warn-bg; }
+  &.wp, &.report, &.neutral     { border-color: $es-rule;    color: $es-ink-mute; background: transparent; }
+}
+
+// Testo solo per screen reader
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 
 body {
   background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.018) 1px, transparent 0);
@@ -100,11 +140,6 @@ h2 {
       display: block;
       margin: 0 0 1.1rem 0.2rem;
     }
-    .side-nome {
-      font-weight: 600;
-      font-size: 1.08rem;
-      margin: 0 0 0.5rem;
-    }
     .side-aree {
       margin: 0 0 0.9rem;
       span {
@@ -115,37 +150,70 @@ h2 {
         line-height: 1.7;
       }
     }
-    .side-links {
+    // profili come riga di icone: area toccabile 44 × 44 px
+    .side-icons {
       list-style: none;
       margin: 0;
-      padding: 0.9rem 0 0;
+      padding: 0.6rem 0 0;
       border-top: 1px solid $es-rule-soft;
-      li { margin: 0.45rem 0; }
+      display: flex;
+      flex-wrap: wrap;
+      li { margin: 0; }
       a {
-        font-family: $font-family-sans-serif;
-        font-size: 0.8rem;
-        letter-spacing: 0.02em;
-        color: $es-ink-soft;
-        text-decoration: none;
         display: inline-flex;
         align-items: center;
-        gap: 0.55rem;
-        svg { width: 15px; height: 15px; color: $es-accent; flex: 0 0 auto; }
-        &:hover, &:focus-visible { color: $es-accent-h; svg { color: $es-accent-h; } }
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        color: $es-accent;
+        svg { width: 18px; height: 18px; }
+        &:hover, &:focus-visible { color: $es-accent-h; }
       }
     }
   }
 
   .hero-es-main {
     .h1-nome {
-      font-size: clamp(2.2rem, 4.6vw, 3rem);
+      font-size: $fs-2xl;
       font-weight: 600;
       line-height: 1.05;
       margin: 0 0 0.35rem;
+      border: none;
+      padding: 0;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $sp-3;
+      margin: $sp-5 0 0;
+      max-width: none;
+      .btn-es { display: inline-flex; align-items: center; min-height: 44px; }
+    }
+    // bio: il primo paragrafo in vista, il resto a richiesta
+    .bio-more {
+      margin: 0 0 $sp-2;
+      summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-height: 44px;
+        cursor: pointer;
+        list-style: none;
+        font-family: $font-family-sans-serif;
+        font-size: $fs-xs;
+        letter-spacing: $ls-label;
+        text-transform: uppercase;
+        color: $es-accent;
+        &::-webkit-details-marker { display: none; }
+        &::before { content: "+"; font-size: 0.95rem; line-height: 1; width: 0.7rem; }
+        &:hover, &:focus-visible { color: $es-accent-h; }
+      }
+      &[open] summary::before { content: "−"; }
+      .partners { color: $es-ink-soft; }
     }
     .affiliazione {
       font-family: $font-family-sans-serif;
-      font-size: 1rem;
+      font-size: $fs-base;
       color: $es-ink-mute;
       margin: 0 0 1.4rem;
     }
@@ -164,7 +232,7 @@ h2 {
       a { white-space: nowrap; }
     }
     .lead-bio {
-      font-size: 1.18rem;
+      font-size: $fs-md;
       line-height: 1.55;
       color: $es-ink-soft;
     }
@@ -182,7 +250,7 @@ h2 {
 .updates .updates-title {
   text-align: center;
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: $fs-md;
   margin: 0.2rem 0 0.6rem;
 }
 
@@ -229,31 +297,23 @@ h2 {
 
   .area {
     font-family: $font-family-sans-serif;
-    font-size: 0.7rem;
+    font-size: $fs-xs;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: $es-pre-ink;
+    color: $es-ink-mute;
   }
   .titolo {
-    font-size: 1.12rem;
+    font-size: $fs-md;
     font-weight: 600;
     line-height: 1.25;
     a { color: $es-ink; text-decoration: none; }
     a:hover { color: $es-accent; }
   }
-  .sintesi { font-size: 0.9rem; color: $es-ink-soft; line-height: 1.45; }
+  .sintesi { font-size: $fs-sm; color: $es-ink-soft; line-height: 1.45; }
   .stato {
+    @include badge;
     margin-top: auto;
-    font-family: $font-family-sans-serif;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border: 1px solid $es-rule;
     align-self: flex-start;
-    padding: 0.15rem 0.55rem;
-    &.ongoing   { border-color: $es-ok-line; color: $es-ok; background: rgba($es-ok-line, 0.08); }
-    &.review    { border-color: $es-pre-ink; color: $es-pre-ink; background: rgba($es-pre, 0.10); }
-    &.published { border-color: $es-accent; color: $es-accent; background: rgba($es-accent, 0.05); }
   }
 }
 
@@ -275,7 +335,7 @@ h2 {
     &:last-child { border-bottom: none; }
     .quando {
       font-family: $font-family-sans-serif;
-      font-size: 0.72rem;
+      font-size: $fs-xs;
       letter-spacing: 0.06em;
       color: $es-ink-mute;
       padding-top: 0.25rem;
@@ -289,27 +349,27 @@ h2 {
   }
 }
 
-// Mobile
-@media (max-width: 820px) {
+// Mobile: le due colonne si fondono, così l'ordine diventa
+// nome → ruolo → frase → pulsanti → foto → temi → profili → bio
+@media (max-width: $bp-md) {
   .hero-es {
-    grid-template-columns: 1fr;
-    gap: 1.6rem;
-    padding-top: 1.4rem;
-    .hero-es-side {
-      text-align: center;
-      .ritratto { width: 150px; height: 150px; margin: 0 auto 0.9rem; }
-      // in colonna il nome compare subito sotto come titolo: niente doppione
-      .side-nome { display: none; }
-      .side-aree span { display: inline; &::after { content: " · "; color: $es-rule; } }
-      .side-aree span:last-child::after { content: ""; }
-      .side-links {
-        border-top: none;
-        padding-top: 0.2rem;
-        li { display: inline-block; margin: 0.25rem 0.55rem; }
-      }
-    }
-    .hero-es-main .h1-nome { text-align: center; }
-    .hero-es-main .affiliazione { text-align: center; margin-bottom: 1rem; }
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 1.2rem;
+    .hero-es-side, .hero-es-main { display: contents; }
+    .h1-nome      { order: 1; }
+    .affiliazione { order: 2; margin-bottom: 0.8rem !important; }
+    .lead-bio     { order: 3; margin-bottom: 0; }
+    .hero-cta     { order: 4; margin: 1rem 0 1.4rem !important; }
+    .ritratto     { order: 5; width: 96px !important; height: 96px !important; margin: 0 0 0.8rem 0.2rem !important; }
+    .side-aree    { order: 6; margin-bottom: 0.2rem !important;
+      span { display: inline !important; &::after { content: " · "; color: $es-rule; } }
+      span:last-child::after { content: ""; } }
+    .side-icons   { order: 7; border-top: none !important; padding-top: 0 !important; margin-left: -12px !important; }
+    hr            { order: 8; width: 100%; }
+    .hero-bio, .bio-more { order: 9; }
+    .bio-more     { order: 10; }
   }
 }
 
@@ -332,7 +392,7 @@ ul.entries {
   li.entry {
     padding: 0.9rem 0;
     border-bottom: 1px solid $es-rule-soft;
-    font-size: 1.02rem;
+    font-size: $fs-base;
     line-height: 1.5;
     max-width: 72ch;
     &:last-child { border-bottom: none; }
@@ -340,28 +400,24 @@ ul.entries {
   }
 }
 .entry-tag {
+  @include badge;
   display: inline-block;
-  font-family: $font-family-sans-serif;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 1px solid $es-rule;
-  color: $es-ink-mute;
   padding: 0.1rem 0.5rem;
   margin-right: 0.5rem;
   vertical-align: 0.12em;
-  &.peer   { border-color: $es-accent; color: $es-accent; background: rgba($es-accent, 0.05); }
-  &.wp     { border-color: $es-pre-ink; color: $es-pre-ink; background: rgba($es-pre, 0.10); }
-  &.conf   { border-color: $es-ok-line; color: $es-ok; background: rgba($es-ok-line, 0.08); }
-  &.report { border-color: $es-rule; color: $es-ink-mute; }
 }
 .entry-title { font-weight: 600; font-style: italic; }
+// Ricerca: titolo su una riga a sé, poi autori, poi rivista e link
+li.entry.pub {
+  .entry-title { display: block; font-style: normal; font-size: $fs-md; line-height: 1.3; margin: 0.35rem 0 0.15rem; }
+  .entry-authors { display: block; font-size: $fs-sm; color: $es-ink-soft; }
+}
 .entry-venue { display: block; color: $es-ink-soft; font-size: 0.95rem; margin-top: 0.15rem; }
 
 // la .lead di Bootstrap, riallineata alla palette (usata in Didattica)
 .lead {
   font-family: $font-family-serif;
-  font-size: 1.15rem;
+  font-size: $fs-md;
   line-height: 1.55;
   color: $es-ink-soft;
   font-weight: 400;
@@ -381,7 +437,7 @@ ul.entries {
   img { width: 100%; height: auto; display: block; border: 1px solid $es-rule; background: $es-paper; }
   figcaption {
     font-family: $font-family-sans-serif;
-    font-size: 0.72rem;
+    font-size: $fs-xs;
     color: $es-ink-mute;
     font-style: italic;
     margin-top: 0.45rem;
@@ -400,7 +456,7 @@ ul.entries {
   }
   .exp-date {
     font-family: $font-family-sans-serif;
-    font-size: 0.74rem;
+    font-size: $fs-xs;
     color: $es-ink-mute;
     padding-top: 0.2rem;
     &.current::before {
@@ -414,11 +470,11 @@ ul.entries {
     }
   }
   .exp-role { font-weight: 600; }
-  .exp-org { font-size: 0.88rem; color: $es-ink-soft; }
-  .exp-desc { font-size: 0.88rem; color: $es-ink-soft; margin: 0.3rem 0 0.2rem; max-width: 60ch; }
+  .exp-org { font-size: $fs-sm; color: $es-ink-soft; }
+  .exp-desc { font-size: $fs-sm; color: $es-ink-soft; margin: 0.3rem 0 0.2rem; max-width: 60ch; }
   .exp-keywords {
     font-family: $font-family-sans-serif;
-    font-size: 0.7rem;
+    font-size: $fs-xs;
     letter-spacing: 0.04em;
     color: $es-ink-mute;
   }
@@ -438,18 +494,7 @@ ul.entries {
     flex-wrap: wrap;
   }
   .project-title { font-size: 1.25rem; border: none; margin: 0; padding: 0; &::before { content: none; } }
-  .project-status {
-    font-family: $font-family-sans-serif;
-    font-size: 0.66rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border: 1px solid $es-rule;
-    padding: 0.15rem 0.55rem;
-    white-space: nowrap;
-    &.ongoing   { border-color: #6a8859; color: #4f6841; }
-    &.review    { border-color: $es-pre; color: $es-pre-ink; }
-    &.published { border-color: $es-accent; color: $es-accent; }
-  }
+  .project-status { @include badge; white-space: nowrap; }
   .project-summary { color: $es-ink-soft; max-width: 65ch; }
   .project-meta {
     display: grid;
@@ -457,7 +502,7 @@ ul.entries {
     gap: 0.25rem 1rem;
     font-size: 0.85rem;
     margin: 0.8rem 0 0;
-    dt { font-family: $font-family-sans-serif; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: $es-ink-mute; padding-top: 0.15rem; }
+    dt { font-family: $font-family-sans-serif; font-size: $fs-xs; text-transform: uppercase; letter-spacing: 0.06em; color: $es-ink-mute; padding-top: 0.15rem; }
     dd { margin: 0; color: $es-ink-soft; }
   }
 }
@@ -499,7 +544,7 @@ ul.entries {
     gap: 1rem;
     flex-wrap: wrap;
     a {
-      font-size: 0.72rem;
+      font-size: $fs-xs;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: $es-ink-soft;
@@ -509,10 +554,27 @@ ul.entries {
       &.current { color: $es-ink; box-shadow: inset 0 -1px 0 $es-accent; }
     }
   }
+  .nav-toggle {
+    display: none;
+    font-family: $font-family-sans-serif;
+    font-size: $fs-xs;
+    letter-spacing: $ls-label;
+    text-transform: uppercase;
+    background: transparent;
+    color: $es-ink;
+    border: 1px solid $es-rule;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    cursor: pointer;
+    &:hover, &:focus-visible { color: $es-accent-h; border-color: $es-accent-h; }
+    .bar { display: inline-block; width: 14px; height: 1.5px; background: currentColor; position: relative; margin-right: 0.45rem; vertical-align: 0.2em;
+      &::before, &::after { content: ""; position: absolute; left: 0; width: 14px; height: 1.5px; background: currentColor; }
+      &::before { top: -4.5px; } &::after { top: 4.5px; } }
+  }
   .lang-switch {
     display: flex;
     gap: 0.7rem;
-    font-size: 0.74rem;
+    font-size: $fs-xs;
     letter-spacing: 0.08em;
     a { color: $es-ink-mute; text-decoration: none; padding: 0.35rem 0.2rem;
         &:hover, &:focus-visible { color: $es-accent-h; } }
@@ -528,7 +590,7 @@ ul.entries.jmp-list li.entry {
   border-top: 3px solid $es-accent-h;
   padding: 1rem 1.2rem 0.6rem;
   max-width: none;
-  .entry-title { font-size: 1.12rem; }
+  .entry-title { font-size: $fs-md; }
 }
 
 // Abstract apribili: <details> nativo, niente JavaScript
@@ -541,7 +603,7 @@ details.abstract {
     cursor: pointer;
     list-style: none;
     font-family: $font-family-sans-serif;
-    font-size: 0.72rem;
+    font-size: $fs-xs;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: $es-accent;
@@ -572,7 +634,7 @@ details.abstract {
 }
 .filter-label, .filter-count {
   font-family: $font-family-sans-serif;
-  font-size: 0.72rem;
+  font-size: $fs-xs;
   letter-spacing: 0.05em;
   color: $es-ink-mute;
 }
@@ -580,7 +642,7 @@ details.abstract {
 .filter-count { margin-left: 0.3rem; }
 .filter-btn {
   font-family: $font-family-sans-serif;
-  font-size: 0.7rem;
+  font-size: $fs-xs;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   border: 1px solid $es-rule;
@@ -620,13 +682,13 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
     text-align: center;
   }
   .footer-title {
-    font-size: 1.5rem;
+    font-size: $fs-lg;
     font-weight: 600;
     margin: 0 0 0.3rem;
   }
   .footer-blurb {
     color: $es-ink-soft;
-    font-size: 0.98rem;
+    font-size: $fs-base;
     margin: 0 auto 1rem;
     max-width: 60ch;
   }
@@ -654,7 +716,7 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
   }
   .footer-copy {
     font-family: $font-family-sans-serif;
-    font-size: 0.72rem;
+    font-size: $fs-xs;
     letter-spacing: 0.05em;
     color: $es-ink-mute;
     margin: 0;
@@ -670,7 +732,7 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
   padding: 0.4rem 0 0.6rem;
   .jmp-kicker {
     font-family: $font-family-sans-serif;
-    font-size: 0.72rem;
+    font-size: $fs-xs;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: $es-accent-h;
@@ -678,7 +740,7 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
     em { text-transform: none; letter-spacing: 0.02em; }
   }
   .jmp-title {
-    font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+    font-size: $fs-xl;
     font-weight: 600;
     font-style: italic;
     line-height: 1.15;
@@ -688,7 +750,7 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
   .jmp-venue { color: $es-ink-mute; font-size: 0.92rem; margin: 0 0 1.3rem; }
   .jmp-cta { display: flex; gap: 0.8rem; flex-wrap: wrap; margin: 0; }
 }
-.jmp-abstract { font-size: 1.02rem; line-height: 1.6; max-width: 68ch; }
+.jmp-abstract { font-size: $fs-base; line-height: 1.6; max-width: 68ch; }
 .jmp-tags {
   font-family: $font-family-sans-serif;
   font-size: 0.78rem;
@@ -730,13 +792,6 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
 // Mobile stretto: menu a riga unica scorrevole, updates a colonna
 // ------------------------------------------------------------
 @media (max-width: 640px) {
-  // menu su due righe: una riga scorrevole nascondeva metà delle voci
-  .top-nav .nav-links {
-    flex-wrap: wrap;
-    column-gap: 1.1rem;
-    row-gap: 0;
-    a { white-space: nowrap; padding: 0.55rem 0; }
-  }
   .updates .update {
     grid-template-columns: 1fr;
     gap: 0.15rem;
@@ -754,19 +809,14 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
   .portfolio-body { padding: 1rem 1.2rem 1.1rem; }
   .project-header { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
   .project-title { font-size: 1.08rem; border: none; margin: 0; padding: 0; line-height: 1.3; &::before { content: none; } }
-  .project-status {
-    font-family: $font-family-sans-serif; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase;
-    border: 1px solid $es-rule; padding: 0.15rem 0.55rem; white-space: nowrap;
-    &.ongoing   { border-color: $es-ok-line; color: $es-ok; }
-    &.published { border-color: $es-accent; color: $es-accent; }
-  }
+  .project-status { @include badge; white-space: nowrap; }
   .project-summary { color: $es-ink-soft; font-size: 0.92rem; margin: 0.5rem 0 0; max-width: none; }
-  .portfolio-stack { font-family: $font-family-sans-serif; font-size: 0.68rem; letter-spacing: 0.04em; color: $es-ink-mute; margin: 0.5rem 0 0; }
+  .portfolio-stack { font-family: $font-family-sans-serif; font-size: $fs-xs; letter-spacing: 0.04em; color: $es-ink-mute; margin: 0.5rem 0 0; }
   .portfolio-links { margin: 0.5rem 0 0; font-size: 0.92rem; }
 }
 .portfolio-card {
   transition: box-shadow .15s, transform .15s;
-  &:hover { box-shadow: 0 6px 18px rgba(26,58,110,.12); transform: translateY(-2px); }
+  &:hover { box-shadow: 0 6px 18px rgba($es-accent, .12); transform: translateY(-2px); }
   .card-img { display: block; }
   .card-link { color: inherit; text-decoration: none; }
   .card-link::after { content: " →"; color: $es-accent; }
@@ -777,18 +827,18 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
 // Link "salta al contenuto": invisibile finché non riceve il focus da tastiera
 .skip-link {
   position: absolute; left: 0.5rem; top: -3rem; z-index: 1000;
-  padding: 0.45rem 0.8rem; background: $es-ink; color: #fff;
+  padding: 0.45rem 0.8rem; background: $es-ink; color: $es-paper;
   font-family: $font-family-sans-serif; font-size: 0.8rem; text-decoration: none;
-  &:focus { top: 0.5rem; color: #fff; }
+  &:focus { top: 0.5rem; color: $es-paper; }
 }
 
 // ------------------------------------------------------------
-// Home alla Sant'Anna: ricerca in corso e "Recenti" nella colonna del testo
+// Home: "Ultime novità" e "Su cosa lavoro ora" sotto paper e mappe
 // ------------------------------------------------------------
-.hero-es .hero-es-main {
+.hero-es .hero-es-main, .home-block {
   .partners {
     font-family: $font-family-sans-serif;
-    font-size: 0.86rem;
+    font-size: $fs-sm;
     line-height: 1.55;
     color: $es-ink-mute;
   }
@@ -801,7 +851,7 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
   }
   .hero-more {
     font-family: $font-family-sans-serif;
-    font-size: 0.86rem;
+    font-size: $fs-sm;
     margin-top: 0.3rem;
   }
   .recenti {
@@ -849,7 +899,7 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
   margin-top: 0.2rem;
   summary {
     font-family: $font-family-sans-serif;
-    font-size: 0.72rem;
+    font-size: $fs-xs;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: $es-ink-mute;
@@ -858,3 +908,26 @@ li.entry[hidden], section.level2[hidden] { display: none !important; }
   &[open] summary { margin-bottom: 0.2rem; }
 }
 @media print { .exp-more > *:not(summary) { display: block; } }
+
+// ------------------------------------------------------------
+// Menu a scomparsa da telefono (assets/js/nav.js aggiunge .js-nav)
+// Senza JavaScript il menu resta visibile com'è.
+// ------------------------------------------------------------
+@media (max-width: $bp-md) {
+  .js-nav .top-nav {
+    .top-nav-inner { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+    .nav-toggle { display: inline-flex; align-items: center; }
+    .nav-links { display: none; flex-direction: column; gap: 0; margin-top: 0.5rem;
+      a { padding: 0.75rem 0; font-size: 0.8rem; border-top: 1px solid $es-rule-soft; } }
+    &.open .nav-links { display: flex; }
+  }
+  .top-nav .lang-switch a, .top-nav .lang-switch .active { padding: 0.75rem 0.35rem; }
+}
+
+// Link che aprono una nuova scheda: freccia discreta
+a[target="_blank"] .ext { font-size: 0.8em; margin-left: 0.15em; text-decoration: none; display: inline-block; }
+
+// Home: blocchi sotto la striscia delle mappe
+.home-block { margin-top: 0.4rem; }
+.home-block .recenti { margin-top: 0.8rem; }
+.home-block p { max-width: 62ch; }

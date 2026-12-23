@@ -7,16 +7,20 @@ pagetitle: "404"
   <img src="/assets/event-study.svg" alt="" width="380" class="motivo-404">
   <p class="codice-404">404</p>
   <p class="testo-404">
-    Pagina non trovata &middot; Page not found &middot; P&aacute;gina no encontrada
+    <span lang="it">Pagina non trovata</span> &middot; <span lang="en">Page not found</span> &middot; <span lang="es">P&aacute;gina no encontrada</span>
   </p>
   <p class="spiega-404">
-    Il sito &egrave; stato ridisegnato e alcuni indirizzi sono cambiati.<br>
-    The site was redesigned and some addresses have changed.
+    <span lang="it">Questa pagina non esiste pi&ugrave;. Forse cercavi:
+    <a href="/it/research.html">Ricerca</a> &middot; <a href="/it/portfolio.html">Portfolio</a> &middot; <a href="/assets/cv.pdf">CV</a></span><br>
+    <span lang="en">This page no longer exists. You may be looking for:
+    <a href="/en/research.html">Research</a> &middot; <a href="/en/portfolio.html">Portfolio</a> &middot; <a href="/assets/cv.pdf">CV</a></span><br>
+    <span lang="es">Esta p&aacute;gina ya no existe. Quiz&aacute;s buscabas:
+    <a href="/es/research.html">Investigaci&oacute;n</a> &middot; <a href="/es/portfolio.html">Portafolio</a> &middot; <a href="/assets/cv.pdf">CV</a></span>
   </p>
   <p class="rientro-404">
-    <a class="btn-es" href="/it/">Italiano</a>
-    <a class="btn-es ghost" href="/en/">English</a>
-    <a class="btn-es ghost" href="/es/">Espa&ntilde;ol</a>
+    <a class="btn-es" href="/it/" lang="it">Italiano</a>
+    <a class="btn-es ghost" href="/en/" lang="en">English</a>
+    <a class="btn-es ghost" href="/es/" lang="es">Espa&ntilde;ol</a>
   </p>
 </div>
 ```

@@ -9,7 +9,7 @@ toc: false
 {{< include ../_generated/en/hero.html >}}
 
 
-## Featured research
+## Featured papers
 
 ::: {.featured-grid}
 
@@ -17,30 +17,34 @@ toc: false
 <span class="area">Policy evaluation · Digitalisation</span>
 <span class="titolo">[EU Cohesion Policy and Digital Public Services](research.html#pub-eu-cohesion-digital-public-services)</span>
 <span class="sintesi">Effects of cohesion funds on municipal digital services, using archived web data and quasi-experimental methods.</span>
-<span class="stato review">Under review</span>
+<span class="stato review">Under review <em>· Technological Forecasting and Social Change</em></span>
 :::
 
 ::: {.featured-card}
 <span class="area">Policy evaluation · Satellite data</span>
 <span class="titolo">[Place-Based Policy from Space: Evidence from Italy's Inner Areas](research.html#pub-place-based-policy-from-space-inner-areas)</span>
 <span class="sintesi">Night-time lights show that funding from the National Strategy for Inner Areas extended the lit area of 941 municipalities rather than intensifying existing centres.</span>
-<span class="stato ongoing">Preprint · arXiv</span>
+<span class="stato preprint">Preprint · arXiv</span>
 :::
 
 ::: {.featured-card}
 <span class="area">Territorial well-being · Composite indices</span>
 <span class="titolo">[The Italian Municipality Equitable and Sustainable Well-being Index (MESWI)](research.html#pub-meswi-municipal-wellbeing)</span>
 <span class="sintesi">An equitable and sustainable well-being index for all 7,896 Italian municipalities: 49 indicators across 12 domains, from statistical and administrative sources.</span>
-<span class="stato ongoing">Preprint · arXiv</span>
+<span class="stato preprint">Preprint · arXiv</span>
 :::
 
 ::: {.featured-card}
 <span class="area">Infrastructure · Transport</span>
 <span class="titolo">[Competition Without Punctuality Gains](research.html#pub-competition-punctuality-high-speed-rail)</span>
 <span class="sintesi">Event-study evidence that the entry of a competitor in Italian high-speed rail did not improve the incumbent's punctuality.</span>
-<span class="stato review">Under review</span>
+<span class="stato review">Under review <em>· Transportation Research Part A</em></span>
 :::
 
 :::
 
 {{< include ../_generated/en/portfolio-home.html >}}
+
+{{< include ../_generated/en/home-news.html >}}
+
+{{< include ../_generated/en/home-current.html >}}

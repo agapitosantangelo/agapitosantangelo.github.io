@@ -9,38 +9,42 @@ toc: false
 {{< include ../_generated/es/hero.html >}}
 
 
-## Investigación destacada
+## Artículos destacados
 
 ::: {.featured-grid}
 
 ::: {.featured-card}
 <span class="area">Policy evaluation · Digitalización</span>
-<span class="titolo">[EU Cohesion Policy and Digital Public Services](research.html#pub-eu-cohesion-digital-public-services)</span>
+<span class="titolo" lang="en">[EU Cohesion Policy and Digital Public Services](research.html#pub-eu-cohesion-digital-public-services)</span>
 <span class="sintesi">Efectos de los fondos de cohesión en los servicios digitales municipales, con datos web de archivo y métodos cuasi-experimentales.</span>
-<span class="stato review">En revisión</span>
+<span class="stato review">En revisión <em>· Technological Forecasting and Social Change</em></span>
 :::
 
 ::: {.featured-card}
 <span class="area">Policy evaluation · Datos satelitales</span>
-<span class="titolo">[Place-Based Policy from Space: Evidence from Italy's Inner Areas](research.html#pub-place-based-policy-from-space-inner-areas)</span>
+<span class="titolo" lang="en">[Place-Based Policy from Space: Evidence from Italy's Inner Areas](research.html#pub-place-based-policy-from-space-inner-areas)</span>
 <span class="sintesi">Las luces nocturnas muestran que los fondos de la Estrategia nacional para las áreas internas extendieron el área iluminada de 941 municipios, sin intensificar los centros existentes.</span>
-<span class="stato ongoing">Preprint · arXiv</span>
+<span class="stato preprint">Preprint · arXiv</span>
 :::
 
 ::: {.featured-card}
 <span class="area">Bienestar territorial · Índices compuestos</span>
-<span class="titolo">[The Italian Municipality Equitable and Sustainable Well-being Index (MESWI)](research.html#pub-meswi-municipal-wellbeing)</span>
+<span class="titolo" lang="en">[The Italian Municipality Equitable and Sustainable Well-being Index (MESWI)](research.html#pub-meswi-municipal-wellbeing)</span>
 <span class="sintesi">Un índice de bienestar equitativo y sostenible para los 7.896 municipios italianos: 49 indicadores en 12 dominios, a partir de fuentes estadísticas y administrativas.</span>
-<span class="stato ongoing">Preprint · arXiv</span>
+<span class="stato preprint">Preprint · arXiv</span>
 :::
 
 ::: {.featured-card}
 <span class="area">Infraestructuras · Transporte</span>
-<span class="titolo">[Competition Without Punctuality Gains](research.html#pub-competition-punctuality-high-speed-rail)</span>
+<span class="titolo" lang="en">[Competition Without Punctuality Gains](research.html#pub-competition-punctuality-high-speed-rail)</span>
 <span class="sintesi">Evidencia de event study: la entrada de un competidor en la alta velocidad italiana no mejoró la puntualidad del operador histórico.</span>
-<span class="stato review">En revisión</span>
+<span class="stato review">En revisión <em>· Transportation Research Part A</em></span>
 :::
 
 :::
 
 {{< include ../_generated/es/portfolio-home.html >}}
+
+{{< include ../_generated/es/home-news.html >}}
+
+{{< include ../_generated/es/home-current.html >}}

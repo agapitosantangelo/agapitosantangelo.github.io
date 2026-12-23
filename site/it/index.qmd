@@ -9,38 +9,42 @@ toc: false
 {{< include ../_generated/it/hero.html >}}
 
 
-## Ricerca in evidenza
+## Paper in evidenza
 
 ::: {.featured-grid}
 
 ::: {.featured-card}
 <span class="area">Policy evaluation · Digitalizzazione</span>
-<span class="titolo">[EU Cohesion Policy and Digital Public Services](research.html#pub-eu-cohesion-digital-public-services)</span>
+<span class="titolo" lang="en">[EU Cohesion Policy and Digital Public Services](research.html#pub-eu-cohesion-digital-public-services)</span>
 <span class="sintesi">Effetti dei fondi di coesione sui servizi digitali comunali, con dati web d'archivio e metodi quasi-sperimentali.</span>
-<span class="stato review">In revisione</span>
+<span class="stato review">In revisione <em>· Technological Forecasting and Social Change</em></span>
 :::
 
 ::: {.featured-card}
 <span class="area">Policy evaluation · Dati satellitari</span>
-<span class="titolo">[Place-Based Policy from Space: Evidence from Italy's Inner Areas](research.html#pub-place-based-policy-from-space-inner-areas)</span>
+<span class="titolo" lang="en">[Place-Based Policy from Space: Evidence from Italy's Inner Areas](research.html#pub-place-based-policy-from-space-inner-areas)</span>
 <span class="sintesi">Le luci notturne mostrano che i fondi della Strategia nazionale per le aree interne hanno esteso l'area illuminata di 941 comuni, senza intensificare i centri esistenti.</span>
-<span class="stato ongoing">Preprint · arXiv</span>
+<span class="stato preprint">Preprint · arXiv</span>
 :::
 
 ::: {.featured-card}
 <span class="area">Benessere territoriale · Indici compositi</span>
-<span class="titolo">[The Italian Municipality Equitable and Sustainable Well-being Index (MESWI)](research.html#pub-meswi-municipal-wellbeing)</span>
+<span class="titolo" lang="en">[The Italian Municipality Equitable and Sustainable Well-being Index (MESWI)](research.html#pub-meswi-municipal-wellbeing)</span>
 <span class="sintesi">Un indice di benessere equo e sostenibile per tutti i 7.896 comuni italiani: 49 indicatori in 12 domini, da fonti statistiche e amministrative.</span>
-<span class="stato ongoing">Preprint · arXiv</span>
+<span class="stato preprint">Preprint · arXiv</span>
 :::
 
 ::: {.featured-card}
 <span class="area">Infrastrutture · Trasporti</span>
-<span class="titolo">[Competition Without Punctuality Gains](research.html#pub-competition-punctuality-high-speed-rail)</span>
+<span class="titolo" lang="en">[Competition Without Punctuality Gains](research.html#pub-competition-punctuality-high-speed-rail)</span>
 <span class="sintesi">Evidenza da event study: l'ingresso di un concorrente nell'alta velocità italiana non ha migliorato la puntualità dell'operatore storico.</span>
-<span class="stato review">In revisione</span>
+<span class="stato review">In revisione <em>· Transportation Research Part A</em></span>
 :::
 
 :::
 
 {{< include ../_generated/it/portfolio-home.html >}}
+
+{{< include ../_generated/it/home-news.html >}}
+
+{{< include ../_generated/it/home-current.html >}}
