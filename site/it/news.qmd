@@ -1,6 +1,6 @@
 ---
 title: "Tutti gli aggiornamenti"
-description: "Tutti gli aggiornamenti: pubblicazioni, conferenze, progetti e traguardi di Agapito E. Santangelo."
+description: "Tutti gli aggiornamenti: pubblicazioni, conferenze, progetti e traguardi di Agapito Emanuele Santangelo."
 ---
 
 {{< include ../_generated/it/news.html >}}

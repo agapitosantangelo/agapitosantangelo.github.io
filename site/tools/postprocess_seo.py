@@ -52,7 +52,7 @@ def main():
             if page == "index.html":
                 # nelle anteprime della home deve comparire il nome
                 html = re.sub(r'(<meta property="og:title" content=")(?!Agapito)',
-                              r"\1Agapito E. Santangelo · ", html, count=1)
+                              r"\1Agapito Emanuele Santangelo · ", html, count=1)
             html = html.replace("</head>", head_tags(lang, page) + "</head>", 1)
             with open(path, "w") as f:
                 f.write(html)

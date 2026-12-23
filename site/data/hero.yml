@@ -1,6 +1,6 @@
 # Homepage alla psantanna.com (template "trestles"): colonna sinistra con
 # ritratto, nome, aree e link; colonna destra con nome, affiliazione e bio.
-name: Agapito E. Santangelo
+name: Agapito Emanuele Santangelo
 photo: ../assets/profile.jpg
 photo_alt:
   it: Ritratto di Agapito Emanuele Santangelo

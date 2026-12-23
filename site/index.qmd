@@ -1,5 +1,5 @@
 ---
-pagetitle: "Agapito E. Santangelo, PhD"
+pagetitle: "Agapito Emanuele Santangelo, PhD"
 format:
   html:
     include-before-body:
