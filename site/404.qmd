@@ -6,7 +6,7 @@ pagetitle: "404"
 <div class="page-404">
   <img src="/assets/event-study.svg" alt="" width="380" class="motivo-404">
   <p class="codice-404">404</p>
-  <p class="testo-404">
+  <p class="testo-404" role="heading" aria-level="1">
     <span lang="it">Pagina non trovata</span> &middot; <span lang="en">Page not found</span> &middot; <span lang="es">P&aacute;gina no encontrada</span>
   </p>
   <p class="spiega-404">
